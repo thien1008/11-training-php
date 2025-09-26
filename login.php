@@ -5,26 +5,23 @@ session_start();
 require_once 'models/UserModel.php';
 $userModel = new UserModel();
 
-
 if (!empty($_POST['submit'])) {
     $users = [
-        'username' => $_POST['username'],
-        'password' => $_POST['password']
+        'username' => filter_var($_POST['username'], FILTER_SANITIZE_FULL_SPECIAL_CHARS),
+        'password' => $_POST['password'] // Password is hashed in auth method
     ];
     $user = NULL;
     if ($user = $userModel->auth($users['username'], $users['password'])) {
-        //Login successful
+        // Login successful
         $_SESSION['id'] = $user[0]['id'];
-
         $_SESSION['message'] = 'Login successful';
         header('location: list_users.php');
-    }else {
-        //Login failed
+        exit;
+    } else {
+        // Login failed
         $_SESSION['message'] = 'Login failed';
     }
-
 }
-
 ?>
 <!DOCTYPE html>
 <html>

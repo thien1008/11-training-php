@@ -1,12 +1,12 @@
 <?php
 $id = '';
-if(!empty($_SESSION['id'])) {
-    $id = $_SESSION['id'];
+if (!empty($_SESSION['id'])) {
+    $id = filter_var($_SESSION['id'], FILTER_VALIDATE_INT);
 }
 
 $keyword = '';
-if(!empty($_GET['keyword'])) {
-    $keyword = $_GET['keyword'];
+if (!empty($_GET['keyword'])) {
+    $keyword = filter_var($_GET['keyword'], FILTER_SANITIZE_STRING);
 }
 ?>
 <div class="container">
@@ -26,12 +26,11 @@ if(!empty($_GET['keyword'])) {
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav">
                     <li><a href="form_user.php">Add new user</a></li>
-
                 </ul>
                 <form class="navbar-form navbar-left">
                     <div class="form-group">
                         <input type="text" name="keyword" class="form-control" placeholder="Search users"
-                               value="<?php echo $keyword ?>"
+                               value="<?php echo htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8') ?>"
                         >
                     </div>
                     <button type="submit" class="btn btn-default">Search</button>
@@ -43,7 +42,7 @@ if(!empty($_GET['keyword'])) {
                             Account <span class="caret"></span>
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a href="view_user.php?id=<?php echo $id ?>">Profile</a></li>
+                            <li><a href="view_user.php?id=<?php echo htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>">Profile</a></li>
                             <li role="separator" class="divider"></li>
                             <li><a href="login.php">Login</a></li>
                             <li><a href="logout.php">Logout</a></li>
@@ -52,10 +51,10 @@ if(!empty($_GET['keyword'])) {
                 </ul>
             </div><!-- /.navbar-collapse -->
     </nav>
-    <?php if(!empty($_SESSION['message'])){ ?>
+    <?php if (!empty($_SESSION['message'])) { ?>
         <div class="alert alert-warning" role="alert">
             <?php
-            echo $_SESSION['message'];
+            echo htmlspecialchars($_SESSION['message'], ENT_QUOTES, 'UTF-8');
             unset($_SESSION['message']);
             ?>
         </div>
